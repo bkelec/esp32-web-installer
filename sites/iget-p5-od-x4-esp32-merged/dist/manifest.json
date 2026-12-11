@@ -1,0 +1,16 @@
+{
+  "name": "IGET_P5_OD_x4_ESP32_Merged",
+  "version": "2026-11-26",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "./firmware/IGET_P5_OD_x4_ESP32_Merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

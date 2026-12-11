@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071525">
+  <meta name="description" content="ติดตั้งเฟิร์มแวร์ IGET_P5_OD_x4_ESP32_Merged ลงบอร์ด ESP32 ผ่านสาย USB">
+  <title>IGET_P5_OD_x4_ESP32_Merged | ติดตั้งเฟิร์มแวร์</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root { color-scheme: dark; font-family: "Noto Sans Thai", Inter, system-ui, sans-serif; background: #071525; color: #f2f7fc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 85% 0%, #163c5c 0, transparent 32rem), radial-gradient(circle at 0% 100%, #0d3540 0, transparent 38rem), #071525; }
+    .shell { width: min(940px, calc(100% - 36px)); margin: 0 auto; padding: 34px 0 70px; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 74px; font-weight: 800; letter-spacing: .12em; }
+    .brand-mark { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #32d6ba; color: #04282b; font-size: 1.1rem; letter-spacing: 0; }
+    .brand span:last-child { font-size: .92rem; }
+    .eyebrow { display: inline-block; padding: 8px 12px; border: 1px solid #3d7182; border-radius: 999px; background: #123248; color: #83f4df; font-size: .87rem; font-weight: 700; letter-spacing: .05em; }
+    h1 { max-width: 780px; margin: 18px 0 12px; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.13; overflow-wrap: anywhere; }
+    .intro { max-width: 720px; margin: 0; color: #afc5d5; font-size: 1.13rem; line-height: 1.7; }
+    .layout { display: grid; grid-template-columns: 1.2fr .8fr; align-items: start; gap: 22px; margin-top: 38px; }
+    .panel { border: 1px solid #315269; border-radius: 22px; background: #10263a; box-shadow: 0 22px 50px #020b144d; }
+    .install { padding: clamp(24px, 5vw, 38px); }
+    .step-label { margin: 0 0 13px; color: #83f4df; font-size: .9rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    h2 { margin: 0 0 12px; font-size: 1.45rem; }
+    .install p { color: #b7cad7; line-height: 1.7; }
+    .file { display: flex; align-items: center; gap: 12px; margin: 24px 0; padding: 16px; border: 1px solid #375c70; border-radius: 14px; background: #16344a; }
+    .file-icon { display: grid; place-items: center; flex: 0 0 40px; height: 40px; border-radius: 10px; background: #205568; color: #a4f7e5; font-size: 1.2rem; }
+    .file strong { display: block; overflow-wrap: anywhere; font-size: .95rem; }
+    .file small { display: block; margin-top: 3px; color: #acc3d1; font-size: .84rem; }
+    #installer-container { min-height: 60px; }
+    .install-button { width: 100%; min-height: 58px; border: 0; border-radius: 12px; background: #38dcb7; color: #062c2e; cursor: pointer; font: inherit; font-size: 1.08rem; font-weight: 800; }
+    .install-button:hover { background: #63ebca; }
+    .install-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .status { margin: 0; color: #bfdbed; }
+    .error, .unsupported { display: block; padding: 12px 14px; border-radius: 10px; background: #642d32; color: #ffe1df; }
+    .note { margin: 18px 0 0; font-size: .92rem; }
+    .guide { padding: 30px; }
+    .guide ol { display: grid; gap: 20px; margin: 22px 0 0; padding: 0; list-style: none; counter-reset: steps; }
+    .guide li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; color: #c3d4df; line-height: 1.6; counter-increment: steps; }
+    .guide li::before { content: counter(steps); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #245a67; color: #a9fbe8; font-weight: 800; }
+    .warning { margin-top: 22px; padding: 20px 24px; border: 1px solid #a8752b; border-radius: 16px; background: #4d391d; color: #ffe1a8; line-height: 1.65; }
+    .warning strong { display: block; margin-bottom: 4px; color: #fff0cc; }
+    footer { margin-top: 42px; color: #91aabe; font-size: .9rem; }
+    @media (max-width: 720px) { .brand { margin-bottom: 48px; } .layout { grid-template-columns: 1fr; } .guide { padding: 25px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand"><span class="brand-mark">I</span><span>IGET · FIRMWARE INSTALLER</span></div>
+    <header>
+      <span class="eyebrow">ESP32 · P5 OUTDOOR X4</span>
+      <h1>IGET_P5_OD_x4_ESP32_Merged</h1>
+      <p class="intro">ติดตั้งเฟิร์มแวร์ลงบอร์ดผ่านสาย USB จากเว็บนี้ได้โดยตรง ใช้คอมพิวเตอร์และเบราว์เซอร์ Chrome หรือ Edge</p>
+    </header>
+
+    <div class="layout">
+      <section class="panel install" aria-labelledby="install-title">
+        <p class="step-label">พร้อมติดตั้ง</p>
+        <h2 id="install-title">เฟิร์มแวร์สำหรับบอร์ดของคุณ</h2>
+        <p>ตรวจชื่อรุ่นให้ตรงกับบอร์ดก่อนเริ่ม ระบบจะให้เลือกพอร์ต USB และยืนยันในขั้นตอนถัดไป</p>
+        <div class="file"><span class="file-icon" aria-hidden="true">▣</span><span><strong>IGET_P5_OD_x4_ESP32_Merged.bin</strong><small>ESP32 merged firmware · 365 KB</small></span></div>
+        <div id="installer-container" aria-live="polite"><p class="status">กำลังเตรียมปุ่มติดตั้ง…</p></div>
+        <p class="note">หากไม่พบพอร์ต ลองเปลี่ยนสาย USB เป็นสายที่ส่งข้อมูลได้ และปิดโปรแกรมที่ใช้งานพอร์ตอยู่</p>
+      </section>
+
+      <section class="panel guide" aria-labelledby="guide-title">
+        <p class="step-label">ขั้นตอน</p>
+        <h2 id="guide-title">เริ่มใช้งานใน 3 ขั้นตอน</h2>
+        <ol>
+          <li>เชื่อมต่อบอร์ดกับคอมพิวเตอร์ด้วยสาย USB ที่ส่งข้อมูลได้</li>
+          <li>กดปุ่มติดตั้ง แล้วเลือกพอร์ตของบอร์ดในหน้าต่างเบราว์เซอร์</li>
+          <li>ยืนยันการติดตั้งและรอจนระบบแจ้งว่าเสร็จ ห้ามถอดสายระหว่างติดตั้ง</li>
+        </ol>
+      </section>
+    </div>
+
+    <aside class="warning"><strong>ข้อมูลเดิมในบอร์ดจะถูกลบ</strong>การติดตั้งจะล้าง Flash ทั้งชิป รวมถึงข้อมูล Wi‑Fi และค่าตั้งเดิม โปรดบันทึกข้อมูลที่ต้องการเก็บก่อนเริ่ม</aside>
+    <footer>IGET · สำหรับ IGET_P5_OD_x4_ESP32_Merged เท่านั้น</footer>
+  </main>
+  <script type="module">
+    const container = document.querySelector("#installer-container");
+    try {
+      const response = await fetch("./manifest.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("โหลดข้อมูลเฟิร์มแวร์ไม่สำเร็จ");
+      const manifest = await response.json();
+      if (!manifest.builds?.some(build => build.chipFamily === "ESP32" && build.parts?.length)) {
+        throw new Error("ไม่พบเฟิร์มแวร์ ESP32");
+      }
+      await Promise.race([
+        customElements.whenDefined("esp-web-install-button"),
+        new Promise((_, reject) => setTimeout(() => reject(new Error("โหลดระบบติดตั้งไม่สำเร็จ กรุณาลองใหม่")), 15000))
+      ]);
+      const installer = document.createElement("esp-web-install-button");
+      installer.manifest = new URL("./manifest.json", document.baseURI).href;
+      installer.setAttribute("manifest", installer.manifest);
+      installer.overrides = { checkSameFirmware: () => false };
+      const button = document.createElement("button");
+      button.className = "install-button";
+      button.setAttribute("slot", "activate");
+      button.textContent = "ติดตั้งเฟิร์มแวร์";
+      const unsupported = document.createElement("span");
+      unsupported.className = "unsupported";
+      unsupported.setAttribute("slot", "unsupported");
+      unsupported.textContent = "เบราว์เซอร์นี้ไม่รองรับ กรุณาใช้ Chrome หรือ Edge บนคอมพิวเตอร์";
+      installer.append(button, unsupported);
+      container.replaceChildren(installer);
+    } catch (error) {
+      const message = document.createElement("p");
+      message.className = "error";
+      message.textContent = error.message;
+      container.replaceChildren(message);
+    }
+  </script>
+</body>
+</html>
